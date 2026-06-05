@@ -12,6 +12,7 @@ use App\Models\Laporan;
 use App\Models\Presensi;
 use App\Models\Nilai;
 use Illuminate\Support\Facades\DB;
+use App\Models\Laboratorium;
 
 class AuthController extends Controller
 {
@@ -22,7 +23,20 @@ class AuthController extends Controller
 
     public function welcome()
     {
-        return view('landing');
+        $mahasiswa = User::where('role', 'praktikan')->get()->count();
+        $laboratorium = Laboratorium::latest()->take(4)->get();
+        $praktikum = Praktikum::latest()
+            ->take(9)
+            ->withCount(['jadwals as praktikan_count' => function ($query) {
+                $query->whereHas('pendaftarans', function ($q) {
+                    $q->where('role', 'Praktikan');
+                });
+            }])
+            ->with('moduls')
+            ->get();
+        $laboratoriumCount = Laboratorium::get()->count();
+        $praktikumCount = Praktikum::get()->count();
+        return view('landing', compact('mahasiswa', 'laboratorium', 'praktikum', 'laboratoriumCount', 'praktikumCount'));
     }
 
     function login(Request $request)

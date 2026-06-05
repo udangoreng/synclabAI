@@ -442,7 +442,7 @@
 
         .hero-wave {
             position: absolute;
-            bottom: -1px;
+            bottom: -10px;
             left: 0;
             width: 100%;
             z-index: 2;
@@ -1083,7 +1083,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <img src="{{asset('landing/logo.jpeg')}}" alt="SyncLab Logo" class="logo-img">
+                <img src="{{ asset('landing/logo.jpeg') }}" alt="SyncLab Logo" class="logo-img">
                 <span>SyncLab</span>
             </div>
             <ul class="nav-menu">
@@ -1095,7 +1095,7 @@
             </ul>
             @guest
                 <div class="nav-buttons">
-                    <a href="{{route('login')}}" class="btn-login">Masuk</a>
+                    <a href="{{ route('login') }}" class="btn-login">Masuk</a>
                 </div>
             @endguest
             <button class="mobile-menu-toggle" id="mobileMenuToggle">
@@ -1113,7 +1113,7 @@
             <li><a href="#contact">Kontak</a></li>
         </ul>
         <div class="mobile-buttons">
-            <a href="{{route('login')}}" class="btn-login">Masuk</a>
+            <a href="{{ route('login') }}" class="btn-login">Masuk</a>
         </div>
     </div>
 
@@ -1128,20 +1128,21 @@
                 <p>SyncLab adalah platform laboratorium digital yang terintegrasi untuk presensi, pretest, praktikum,
                     dan pelaporan kegiatan laboratorium secara online.</p>
                 <div class="hero-buttons">
-                    <a href="{{route('login')}}" class="btn-primary">Mulai Sekarang <i class="fas fa-arrow-right"></i></a>
+                    <a href="{{ route('login') }}" class="btn-primary">Mulai Sekarang <i
+                            class="fas fa-arrow-right"></i></a>
                     <a href="#features" class="btn-secondary">Pelajari Lebih <i class="fas fa-play"></i></a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <span class="stat-number">100+</span>
+                        <span class="stat-number">{{ $mahasiswa }}+</span>
                         <span class="stat-label">Praktikan Aktif</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-number">8</span>
+                        <span class="stat-number">{{ $praktikumCount }}</span>
                         <span class="stat-label">Mata Praktikum</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-number">4</span>
+                        <span class="stat-number">{{ $laboratoriumCount }}</span>
                         <span class="stat-label">Laboratorium</span>
                     </div>
                 </div>
@@ -1243,93 +1244,24 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-badge">Praktikum Tersedia</span>
-                <h2>8 <span class="gradient-text">Mata Praktikum</span></h2>
+                <h2>{{ $praktikumCount }} <span class="gradient-text">Mata Praktikum</span></h2>
                 <p>Bergabunglah dengan praktikan lainnya dalam kegiatan laboratorium</p>
             </div>
             <div class="courses-grid">
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-code"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(128
-                            Reviews)</span></div>
-                    <h3>Pemrograman Dasar</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 156 Praktikan</span></div>
-                    <p>Praktikum pemrograman dasar menggunakan bahasa C/C++ untuk memahami algoritma dan logika
-                        pemrograman.</p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-layer-group"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(112
-                            Reviews)</span></div>
-                    <h3>Struktur Data</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 142 Praktikan</span></div>
-                    <p>Praktikum struktur data mencakup array, linked list, stack, queue, tree, dan graph.</p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-database"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(98
-                            Reviews)</span></div>
-                    <h3>Basis Data</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 134 Praktikan</span></div>
-                    <p>Praktikum basis data mencakup SQL, normalisasi, ERD, dan administrasi database.</p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-network-wired"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(156
-                            Reviews)</span></div>
-                    <h3>Jaringan Komputer</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 168 Praktikan</span></div>
-                    <p>Praktikum jaringan komputer mencakup konfigurasi routing, subnetting, VLAN, dan troubleshooting.
-                    </p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-desktop"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(89
-                            Reviews)</span></div>
-                    <h3>Sistem Operasi</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 124 Praktikan</span></div>
-                    <p>Praktikum sistem operasi mencakup manajemen proses, memori, file system, dan shell scripting.</p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-image"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(76
-                            Reviews)</span></div>
-                    <h3>Pengolahan Citra Digital</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 108 Praktikan</span></div>
-                    <p>Praktikum pengolahan citra digital menggunakan Python dan OpenCV untuk manipulasi gambar.</p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-microchip"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(67
-                            Reviews)</span></div>
-                    <h3>Internet of Things (IoT)</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 95 Praktikan</span></div>
-                    <p>Praktikum IoT menggunakan Arduino dan ESP32 untuk pengembangan sistem embedded dan sensor.</p>
-                </div>
-                <div class="course-card">
-                    <div class="course-image"><i class="fas fa-code-branch"></i></div>
-                    <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(134
-                            Reviews)</span></div>
-                    <h3>Rekayasa Perangkat Lunak</h3>
-                    <div class="course-meta"><span><i class="fas fa-flask"></i> 14 Modul</span><span><i
-                                class="fas fa-users"></i> 148 Praktikan</span></div>
-                    <p>Praktikum RPL mencakup analisis kebutuhan, desain sistem, implementasi, dan pengujian perangkat
-                        lunak.</p>
-                </div>
+                @foreach ($praktikum as $prak)
+                    <div class="course-card">
+                        <div class="course-image"><i class="fas fa-code"></i></div>
+                        <div class="course-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><span>(128
+                                Reviews)</span></div>
+                        <h3>{{ $prak->nama_praktikum }}</h3>
+                        <div class="course-meta"><span><i class="fas fa-flask"></i> {{ $prak->moduls->count() }}
+                                Modul</span><span><i class="fas fa-users"></i> {{ $prak->praktikan_count ?? 0 }}
+                                Praktikan</span></div>
+                        <p>{{ $prak->deskripsi ?? 'Praktikum ini membahas konsep dasar dan implementasi praktis' }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -1338,38 +1270,20 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-badge">Fasilitas</span>
-                <h2><span class="gradient-text">4 Laboratorium</span> Unggulan</h2>
+                <h2><span class="gradient-text">{{ $laboratoriumCount }} Laboratorium</span> Unggulan</h2>
                 <p>Fasilitas laboratorium lengkap untuk mendukung kegiatan praktikum</p>
             </div>
             <div class="labs-grid">
-                <div class="lab-card">
-                    <div class="lab-icon"><i class="fas fa-network-wired"></i></div>
-                    <h3>Lab. Jaringan</h3>
-                    <p>Peralatan jaringan lengkap untuk praktikum routing, switching, dan konfigurasi jaringan.</p>
-                    <div class="lab-stats"><span><i class="fas fa-server"></i> 20 Rack</span><span><i
-                                class="fas fa-users"></i> 30 Seat</span></div>
-                </div>
-                <div class="lab-card">
-                    <div class="lab-icon"><i class="fas fa-code-branch"></i></div>
-                    <h3>Lab. RPL</h3>
-                    <p>Fasilitas pengembangan perangkat lunak untuk praktikum Rekayasa Perangkat Lunak.</p>
-                    <div class="lab-stats"><span><i class="fas fa-desktop"></i> 35 Unit</span><span><i
-                                class="fas fa-users"></i> 35 Seat</span></div>
-                </div>
-                <div class="lab-card">
-                    <div class="lab-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Lab. Sistem Informasi</h3>
-                    <p>Laboratorium untuk praktikum basis data, analisis sistem, dan simulasi bisnis.</p>
-                    <div class="lab-stats"><span><i class="fas fa-database"></i> 30 Unit</span><span><i
-                                class="fas fa-users"></i> 30 Seat</span></div>
-                </div>
-                <div class="lab-card">
-                    <div class="lab-icon"><i class="fas fa-video"></i></div>
-                    <h3>Lab. Multimedia</h3>
-                    <p>Fasilitas editing video, desain grafis, dan produksi konten multimedia interaktif.</p>
-                    <div class="lab-stats"><span><i class="fas fa-desktop"></i> 25 Unit</span><span><i
-                                class="fas fa-users"></i> 25 Seat</span></div>
-                </div>
+                @foreach ($laboratorium as $lab)
+                    <div class="lab-card">
+                        <div class="lab-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3>{{ $lab->nama_laboratorium }}</h3>
+                        <p>{{ $lab->deskripsi ?? 'Fasilitas laboratorium terintegrasi untuk mendukung kegiatan akademik.' }}
+                        </p>
+                        <div class="lab-stats"><span><i class="fas fa-desktop"></i>{{ $lab->lokasi }}</span><span><i
+                                    class="fas fa-users"></i> {{ $lab->kapasitas }} Seat</span></div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -1633,7 +1547,7 @@
 
             document.querySelectorAll(
                 '.feature-card, .course-card, .lab-card, .about-content, .about-image, .contact-info, .contact-form'
-                ).forEach(el => {
+            ).forEach(el => {
                 el.style.opacity = '0';
                 el.style.transform = 'translateY(30px)';
                 el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';

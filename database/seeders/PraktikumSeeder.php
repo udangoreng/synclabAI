@@ -42,27 +42,6 @@ class PraktikumSeeder extends Seeder
                 'angkatan' => 2024,
                 'semester' => 2,
             ],
-            [
-                'kode_praktikum' => 'JARKOM2404',
-                'nama_praktikum' => 'Jaringan Komputer',
-                'id_dosen' => $dosens[3]->id,
-                'angkatan' => 2024,
-                'semester' => 2,
-            ],
-            [
-                'kode_praktikum' => 'PCD2406',
-                'nama_praktikum' => 'Pengolahan Citra Digital',
-                'id_dosen' => $dosens[4]->id,
-                'angkatan' => 2024,
-                'semester' => 2,
-            ],
-            [
-                'kode_praktikum' => 'RPL2408',
-                'nama_praktikum' => 'Rekayasa Perangkat Lunak (RPL)',
-                'id_dosen' => $dosens[5]->id,
-                'angkatan' => 2024,
-                'semester' => 2,
-            ],
         ];
 
         foreach ($praktikums as $praktikum) {

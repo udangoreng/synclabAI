@@ -45,22 +45,6 @@ class LaboratoriumSeeder extends Seeder
                 'kepala_lab' => $admins[2]->id,
                 'status' => 'Tersedia',
             ],
-            [
-                'kode_laboratorium' => 'LAB004',
-                'nama_laboratorium' => 'Lab Multimedia - Design',
-                'lokasi' => 'Gedung B Lt. 2',
-                'kapasitas' => 15,
-                'kepala_lab' => $admins[3]->id,
-                'status' => 'Tersedia',
-            ],
-            [
-                'kode_laboratorium' => 'LAB005',
-                'nama_laboratorium' => 'Lab Database - SQL Server',
-                'lokasi' => 'Gedung C Lt. 1',
-                'kapasitas' => 20,
-                'kepala_lab' => $admins[4]->id,
-                'status' => 'Tersedia',
-            ],
         ];
 
         foreach ($laboratoriums as $lab) {

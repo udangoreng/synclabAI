@@ -86,13 +86,7 @@ class Praktikum extends Model
     /**
      * Relasi Many-to-Many ke Mahasiswa (Praktikan) melalui tabel pivot pendaftaran_praktikum
      */
-    public function mahasiswa(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, 'pendaftaran_praktikum', 'id_praktikum', 'id_user')
-                    ->wherePivot('role', 'Praktikan')
-                    ->wherePivot('status', 'Dikonfirmasi')
-                    ->withTimestamps();
-    }
+    
 
     /*
     |--------------------------------------------------------------------------
