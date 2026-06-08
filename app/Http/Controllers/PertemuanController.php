@@ -19,7 +19,7 @@ class PertemuanController extends Controller
                 return $q->where('nama_pertemuan', 'like', "%{$search}%")
                     ->orWhere('deskripsi_pertemuan', 'like', "%{$search}%");
             })
-            ->orderBy('pertemuan_ke', 'asc')
+            ->latest()
             ->paginate(15);
 
         $jadwals = Jadwal::with('praktikum')->get();

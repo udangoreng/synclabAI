@@ -19,11 +19,7 @@ class ModulController extends Controller
             ->pluck('id_jadwal')
             ->toArray();
 
-        return DB::table('jadwals')
-            ->whereIn('id', $jadwalIds)
-            ->pluck('id_praktikum')
-            ->unique()
-            ->toArray();
+            return $jadwalIds;
     }
 
     public function addModul()

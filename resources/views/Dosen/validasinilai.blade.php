@@ -127,7 +127,6 @@
 
         /* ── MAIN ───────────────────────────────────── */
         .main {
-            margin-left: var(--sidebar-width);
             flex: 1;
             padding: 32px 32px 48px;
             min-height: 100vh;
@@ -419,25 +418,32 @@
 
         /* ── PAGINATION ──────────────────────────────── */
         .pagination-wrap {
-            padding: 16px 24px;
+            padding: 20px 24px;
             border-top: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 16px;
             flex-wrap: wrap;
+            background: #fafbfc;
         }
 
         .pagination-info {
             font-size: 13px;
             color: var(--text-mid);
+            font-weight: 500;
+            min-width: fit-content;
         }
 
         .pagination {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
             list-style: none;
+        }
+
+        .pagination li {
+            display: flex;
         }
 
         .pagination li a,
@@ -445,22 +451,28 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 8px;
+            border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
             color: var(--text-mid);
             border: 1.5px solid var(--border);
-            transition: all 0.15s;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             line-height: 1;
+            background: var(--white);
+            cursor: pointer;
+            user-select: none;
         }
 
-        .pagination li a:hover {
-            background: var(--accent);
-            color: #fff;
+        .pagination li a:hover:not(.disabled) {
+            background: rgba(79, 142, 247, 0.08);
+            color: var(--accent);
             border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 142, 247, 0.15);
         }
 
         .pagination li.active span,
@@ -468,18 +480,75 @@
             background: var(--accent);
             color: #fff;
             border-color: var(--accent);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(79, 142, 247, 0.25);
         }
 
         .pagination li.disabled span {
-            opacity: 0.4;
+            opacity: 0.35;
+            cursor: not-allowed;
+            background: #f1f5fb;
+            color: var(--text-light);
+        }
+
+        /* Previous & Next buttons styling */
+        .pagination li:first-child a,
+        .pagination li:last-child a {
+            min-width: 38px;
+        }
+
+        .pagination li a[rel="prev"],
+        .pagination li a[rel="next"] {
+            color: var(--text-mid);
+            font-weight: 700;
+        }
+
+        .pagination li a[rel="prev"]:hover,
+        .pagination li a[rel="next"]:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Three dots (ellipsis) styling */
+        .pagination li span:not([aria-current="page"]) {
+            opacity: 0.6;
             cursor: default;
+            border: none;
+            padding: 0 2px;
         }
 
         /* Override Laravel default pagination SVG arrows size */
         .pagination li a svg,
         .pagination li span svg {
-            width: 12px !important;
-            height: 12px !important;
+            width: 14px !important;
+            height: 14px !important;
+            stroke-width: 2;
+        }
+
+        /* Mobile responsive pagination */
+        @media (max-width: 640px) {
+            .pagination-wrap {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pagination {
+                gap: 4px;
+            }
+
+            .pagination li a,
+            .pagination li span {
+                min-width: 34px;
+                height: 34px;
+                font-size: 12px;
+                padding: 0 6px;
+            }
+
+            .pagination-info {
+                font-size: 12px;
+                width: 100%;
+            }
         }
 
         /* ── MODAL ───────────────────────────────────── */
@@ -595,34 +664,7 @@
 <body>
 
 <!-- ── SIDEBAR ────────────────────────────────────────── -->
-<aside class="sidebar">
-    <div class="sidebar-profile">
-        <div class="sidebar-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
-        <div class="sidebar-name">{{ Auth::user()->nama ?? Auth::user()->name ?? 'Dosen' }}</div>
-        <div class="sidebar-role">{{ Auth::user()->prodi ?? 'Dosen' }}</div>
-    </div>
-
-    <nav class="sidebar-nav">
-        <a href="{{ route('dashboard') }}" class="nav-item">
-            <i class="fas fa-chart-line"></i> Dashboard
-        </a>
-        <a href="{{ route('monitoring') }}" class="nav-item">
-            <i class="fas fa-eye"></i> Monitoring
-        </a>
-        <a href="{{ route('validasinilai') }}" class="nav-item active">
-            <i class="fas fa-check-double"></i> Validasi Nilai
-        </a>
-        <a href="{{ route('presensi') }}" class="nav-item">
-            <i class="fas fa-fingerprint"></i> Presensi
-        </a>
-    </nav>
-
-    <div class="sidebar-logout">
-        <a href="{{ route('logout') }}" class="btn-logout">
-            <i class="fas fa-sign-out-alt"></i> Log Out
-        </a>
-    </div>
-</aside>
+ @include('dosen.partials.sidebar')
 
 <!-- ── MAIN ───────────────────────────────────────────── -->
 <main class="main">

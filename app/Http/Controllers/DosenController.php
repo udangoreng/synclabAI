@@ -623,4 +623,90 @@ class DosenController extends Controller
 
         return redirect()->route('manageLaboran')->with('success', 'Laboran berhasil dihapus!');
     }
+
+    /**
+     * Manage Pertemuan - Show all pertemuans for dosen's praktikums
+     */
+    public function managePertemuan(Request $request)
+    {
+        $user = Auth::user();
+        
+        // Get praktikums that dosen is teaching
+        $dosenPraktikums = Praktikum::all();
+        
+        // Get pertemuans with filtering
+        $pertemuans = Pertemuan::with(['praktikum', 'jadwal'])
+            ->when($request->search, function ($q, $search) {
+                return $q->where('nama_pertemuan', 'like', "%{$search}%")
+                    ->orWhere('deskripsi_pertemuan', 'like', "%{$search}%");
+            })
+            ->when($request->praktikum != 'all', function ($q) use ($request) {
+                return $q->where('id_praktikum', $request->praktikum);
+            })
+            ->orderBy('id_praktikum')
+            ->orderBy('pertemuan_ke')
+            ->paginate(15);
+        
+        $praktikums = Praktikum::all();
+        $filterPraktikum = $request->praktikum ?? 'all';
+        
+        return view('dosen.managePertemuan', compact('pertemuans', 'praktikums', 'filterPraktikum'));
+    }
+
+    /**
+     * Store a newly created pertemuan
+     */
+    public function storePertemuan(Request $request)
+    {
+        $request->validate([
+            'id_praktikum' => 'required|exists:praktikums,id',
+            'nama_pertemuan' => 'required|string|max:255',
+            'pertemuan_ke' => 'required|integer|min:1',
+            'deskripsi_pertemuan' => 'nullable|string',
+        ]);
+
+        Pertemuan::create([
+            'id_praktikum' => $request->id_praktikum,
+            'nama_pertemuan' => $request->nama_pertemuan,
+            'pertemuan_ke' => $request->pertemuan_ke,
+            'deskripsi_pertemuan' => $request->deskripsi_pertemuan,
+        ]);
+
+        return redirect()->route('managePertemuan')->with('success', 'Pertemuan berhasil ditambahkan!');
+    }
+
+    /**
+     * Update the specified pertemuan
+     */
+    public function updatePertemuan(Request $request, $id)
+    {
+        $pertemuan = Pertemuan::findOrFail($id);
+
+        $request->validate([
+            'id_praktikum' => 'required|exists:praktikums,id',
+            'nama_pertemuan' => 'required|string|max:255',
+            'pertemuan_ke' => 'required|integer|min:1',
+            'deskripsi_pertemuan' => 'nullable|string',
+        ]);
+
+        $pertemuan->update([
+            'id_praktikum' => $request->id_praktikum,
+            'nama_pertemuan' => $request->nama_pertemuan,
+            'pertemuan_ke' => $request->pertemuan_ke,
+            'deskripsi_pertemuan' => $request->deskripsi_pertemuan,
+        ]);
+
+        return redirect()->route('managePertemuan')->with('success', 'Pertemuan berhasil diperbarui!');
+    }
+
+    /**
+     * Remove the specified pertemuan
+     */
+    public function destroyPertemuan($id)
+    {
+        $pertemuan = Pertemuan::findOrFail($id);
+        $pertemuan->delete();
+
+        return redirect()->route('managePertemuan')->with('success', 'Pertemuan berhasil dihapus!');
+    }
 }

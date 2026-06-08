@@ -23,12 +23,12 @@ class PraktikumController extends Controller
             return $query->where('kode_praktikum', 'like', "%{$search}%")
                 ->orWhere('nama_praktikum', 'like', "%{$search}%");
         })
-        ->with(['jadwals.laboratorium'])
-        ->paginate(15);
+            ->with(['jadwals.laboratorium'])
+            ->paginate(15);
 
         // Appends helper data to the collection
         $praktikums->getCollection()->transform(function ($praktikum) {
-            $praktikum->asisten = $praktikum->getAsistens(); 
+            $praktikum->asisten = $praktikum->getAsistens();
             $praktikum->mahasiswa = $praktikum->getPraktikans();
             return $praktikum;
         });
@@ -66,11 +66,15 @@ class PraktikumController extends Controller
         $praktikum = Praktikum::findOrFail($id);
 
         $validated = $request->validate([
-            'kode_praktikum' => 'required|string|max:255|unique:praktikums,kode_praktikum,' . $id,
+            'kode_praktikum' => 'sometimes|string|max:255|unique:praktikums,kode_praktikum,' . $id,
             'nama_praktikum' => 'required|string|max:255',
             'angkatan'       => 'required|string|max:255',
             'semester'       => 'required|string|max:255',
         ]);
+
+        if (empty($request->kode_praktikum)) {
+            unset($validated['kode_praktikum']);
+        }
 
         $praktikum->update($validated);
 
@@ -92,17 +96,17 @@ class PraktikumController extends Controller
     public function pendaftaranShow()
     {
         $user = Auth::user();
-        
+
         $praktikums = Praktikum::with(['jadwals.laboratorium', 'jadwals.dosen'])->get();
-        
+
         $pendaftarans = PendaftaranPraktikum::with([
-            'jadwal.praktikum', 
-            'jadwal.laboratorium', 
+            'jadwal.praktikum',
+            'jadwal.laboratorium',
             'jadwal.dosen',
             'jadwal.pertemuan.modul'
         ])
-        ->where('id_user', $user->id)
-        ->get();
+            ->where('id_user', $user->id)
+            ->get();
 
         return view('mahasiswa.pendaftaran', compact('praktikums', 'pendaftarans'));
     }
@@ -115,7 +119,7 @@ class PraktikumController extends Controller
         $request->validate(['id_jadwal' => 'required|integer|exists:jadwals,id']);
 
         $user   = Auth::user();
-        $jadwal = Jadwal::withCount(['pendaftarans' => function($q) {
+        $jadwal = Jadwal::withCount(['pendaftarans' => function ($q) {
             $q->where('role', 'Praktikan');
         }])->findOrFail($request->id_jadwal);
 
@@ -211,8 +215,8 @@ class PraktikumController extends Controller
             });
 
         // Handle Daily Schedule Logic
-        $todayIndo = Carbon::now()->locale('id')->dayName; 
-        
+        $todayIndo = Carbon::now()->locale('id')->dayName;
+
         $todayJadwals = Jadwal::with(['praktikum', 'laboratorium', 'pertemuan'])
             ->withCount(['pendaftarans as mahasiswa_count' => fn($q) => $q->where('role', 'Praktikan')])
             ->whereIn('id_praktikum', $praktikumIds)

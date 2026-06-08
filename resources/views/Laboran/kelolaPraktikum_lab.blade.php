@@ -126,9 +126,9 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="id_id_dosen">Kepala Laboratorium</label>
+                        <label for="id_id_dosen">Dosen Pengampu</label>
                         <select id="id_id_dosen" name="id_dosen">
-                            <option value="">Pilih Kepala Lab</option>
+                            <option value="">Pilih Dosen Pengampu</option>
                             @foreach ($dosens as $dosen)
                                 <option value="{{ $dosen->id }}">{{ $dosen->nama }}
                                     ({{ $dosen->nomor_induk }})</option>

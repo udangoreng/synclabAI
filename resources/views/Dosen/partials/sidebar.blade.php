@@ -168,14 +168,19 @@
 
         <div class="sidebar-nav" id="sidebarNav">
             <ul class="nav-menu">
-            <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                <a href="{{ route('dashboard') }}">
+            <li class="nav-item {{ request()->routeIs('dosen') ? 'active' : '' }}">
+                <a href="{{ route('dosen') }}">
                     <i class="fas fa-chart-line"></i> Dashboard
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('monitoring') ? 'active' : '' }}">
                 <a href="{{ route('monitoring') }}">
                     <i class="fas fa-eye"></i> Monitoring
+                </a>
+            </li>
+            <li class="nav-item {{ request()->routeIs('namagePertemuan') ? 'active' : '' }}">
+                <a href="{{ route('managePertemuan') }}">
+                   <i class="fa-s fa-users-line"></i> Pertemuan
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('validasinilai') ? 'active' : '' }}">
