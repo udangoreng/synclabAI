@@ -43,6 +43,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/praktikum', [PraktikumController::class, 'getMyPraktikum'])->name('pendaftaran');
         Route::post('/praktikum/daftar', [PraktikumController::class, 'daftarJadwal']);
         Route::get('/pretest', [MahasiswaController::class, 'getMyPretest'])->name('pretest');
+        Route::get('/pretest/questions/{pertemuanId}', [MahasiswaController::class, 'showPretestQuestions'])->name('pretest.questions');
+        Route::post('/pretest/submit/{pertemuanId}', [MahasiswaController::class, 'submitPretestAnswers'])->name('pretest.submit');
         Route::post('/pretest/absen/{modulId}', [MahasiswaController::class, 'absenPretest'])->name('pretest.absen');
         Route::post('/pretest/start/{modulId}', [MahasiswaController::class, 'startPretest'])->name('pretest.start');
         Route::post('/pretest/upload/{modulId}', [MahasiswaController::class, 'uploadLaporan'])->name('pretest.upload');

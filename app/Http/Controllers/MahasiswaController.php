@@ -8,6 +8,8 @@ use App\Models\Presensi;
 use App\Models\Modul;
 use App\Models\Pertemuan;
 use App\Models\PengumpulanLaporan;
+use App\Models\Pretest;
+use App\Models\Question;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -146,6 +148,7 @@ class MahasiswaController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Pretest dimulai! Selamat mengerjakan.',
+                'redirect' => route('pretest.questions', ['pertemuanId' => $modul->id_pertemuan])
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -432,5 +435,124 @@ class MahasiswaController extends Controller
             'nilaiPerPertemuan',
             'jadwalHariIni'
         ));
+    }
+
+    // ─── Endpoint: Tampilkan Soal Pretest ─────────────────────────────────────
+
+    public function showPretestQuestions(Request $request, $pertemuanId)
+    {
+        $user = Auth::user();
+
+        // Cek apakah user sudah presensi
+        $sudahAbsen = Presensi::where('id_pertemuan', $pertemuanId)
+            ->where('id_user', $user->id)
+            ->exists();
+
+        if (!$sudahAbsen) {
+            return redirect()->back()->with('error', 'Harap lakukan presensi terlebih dahulu.');
+        }
+
+        // Cek apakah sudah pernah mengerjakan pretest ini
+        $sudahDikerjakan = Nilai::where('id_pertemuan', $pertemuanId)
+            ->where('id_user', $user->id)
+            ->whereNotNull('nilai_pretest')
+            ->exists();
+
+        if ($sudahDikerjakan) {
+            return redirect()->back()->with('warning', 'Anda sudah mengerjakan pretest ini sebelumnya.');
+        }
+
+        // Ambil pretest dari pertemuan ini
+        $pretest = Pretest::where('id_pertemuan', $pertemuanId)
+            ->with('questions')
+            ->first();
+
+        if (!$pretest) {
+            return redirect()->back()->with('error', 'Pretest untuk pertemuan ini belum tersedia.');
+        }
+
+        // Ambil data pertemuan dan modul
+        $pertemuan = Pertemuan::with('praktikum', 'modul')->findOrFail($pertemuanId);
+        $modul = $pertemuan->modul;
+
+        return view('mahasiswa/takePretestStudent', [
+            'pretest' => $pretest,
+            'pertemuan' => $pertemuan,
+            'modul' => $modul,
+            'totalQuestions' => $pretest->questions->count()
+        ]);
+    }
+
+    // ─── Endpoint: Submit Jawaban Pretest ─────────────────────────────────────
+
+    public function submitPretestAnswers(Request $request, $pertemuanId)
+    {
+        $user = Auth::user();
+
+        // Validasi jawaban
+        $request->validate([
+            'answers' => 'required|array',
+            'answers.*' => 'required|in:A,B,C,D',
+        ]);
+
+        // Ambil pretest dari pertemuan ini
+        $pretest = Pretest::where('id_pertemuan', $pertemuanId)
+            ->with('questions')
+            ->first();
+
+        if (!$pretest) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Pretest tidak ditemukan.'
+            ], 404);
+        }
+
+        // Hitung skor
+        $answers = $request->input('answers');
+        $correctCount = 0;
+        $totalQuestions = $pretest->questions->count();
+
+        foreach ($pretest->questions as $question) {
+            $userAnswer = $answers[$question->id] ?? null;
+            if ($userAnswer && strtoupper($userAnswer) === strtoupper($question->correct_option)) {
+                $correctCount++;
+            }
+        }
+
+        // Hitung nilai (skalanya 100)
+        $score = $totalQuestions > 0 ? round(($correctCount / $totalQuestions) * 100) : 0;
+
+        // Simpan atau update nilai pretest
+        try {
+            $nilai = Nilai::firstOrCreate(
+                [
+                    'id_pertemuan' => $pertemuanId,
+                    'id_user' => $user->id,
+                ],
+                [
+                    'nilai_pretest' => $score,
+                    'status' => 'Pending',
+                ]
+            );
+
+            // Jika sudah ada, update nilainya
+            if ($nilai->nilai_pretest === 0 || $nilai->nilai_pretest === null) {
+                $nilai->update(['nilai_pretest' => $score]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Pretest berhasil disubmit!',
+                'score' => $score,
+                'correct' => $correctCount,
+                'total' => $totalQuestions,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal menyimpan jawaban pretest.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }

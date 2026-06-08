@@ -688,8 +688,12 @@
                     if (item) item.statusPretest = true;
                     renderPretest();
                     showToast('📝 ' + data.message, 'success');
-                    // Redirect ke halaman soal jika ada:
-                    // if (data.redirect) window.location.href = data.redirect;
+                    // Redirect ke halaman soal pretest
+                    if (data.redirect) {
+                        setTimeout(() => {
+                            window.location.href = data.redirect;
+                        }, 500);
+                    }
                 } else {
                     showToast('⚠️ ' + data.message, 'warning');
                 }

@@ -10,7 +10,7 @@
 </head>
 
 <body>
-@include('asisten/partials/sidebar')
+@includeIf('asisten.partials.sidebar')
 
     <main class="main-content">
         <div class="header">
